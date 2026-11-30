@@ -6,7 +6,7 @@
 --
 --  A token id below 256 is that byte. Ids from 256 upward are merges
 --  learned from one built-in excerpt (see the body, and the quotation
---  in the README): Carroll's opening, then the Grimms' Rotkaeppchen.
+--  in docs/REFERENCE.md): Carroll's opening, then the Grimms' Rotkaeppchen.
 --  The bytes of that excerpt are the corpus. Learning counts adjacent
 --  pairs, keeps the most frequent one (a tie goes to the smaller left
 --  id, then the smaller right id), and replaces it left to right

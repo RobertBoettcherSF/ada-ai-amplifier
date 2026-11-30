@@ -1,7 +1,7 @@
 # Checking status
 
 Items 1 through 19, each with one label. The label is computed
-from this build. The page and the README copy that text.
+from this build. The page and `docs/STATUS.md` copy that text.
 
 Visible stamp: **v0.24.0-readme**
 

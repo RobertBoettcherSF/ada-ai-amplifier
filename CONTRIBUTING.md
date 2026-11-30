@@ -23,11 +23,11 @@ proved, tested, or unchecked. The summary is proved 12 of 19,
 tested 7, unchecked 0. Item 18 is proved for the label rule.
 Item 19 sets
 a written summary against the checked steps. Item 20 is the
-README: one line per item, with the label from `STATUS`.
+item list in `docs/STATUS.md`: one line per item, with the label from `STATUS`.
 Item 21 proves five rules that had been only tested.
 Item 22 checks `--ask` against a stand-in. No real model is called.
 Item 23 pins the CI toolchain and uses a cached archive when the
-checksum matches. Item 24 is the README table generated from
+checksum matches. Item 24 is the table in `docs/PROOF.md`, generated from
 `STATUS`. `python3 tools/check-readme-status.py` fails if that
 table and `STATUS` disagree.
 Ideas inspired by
@@ -91,7 +91,7 @@ seen.
   hidden units do not solve the spirals.
 - JavaScript copies numbers and paints. Where it adds up values it
   already read (the attention sentence under the heatmap), say so, as
-  the README does.
+  `docs/PROOF.md` does.
 
 ## Pre-push
 
@@ -113,7 +113,7 @@ seen.
 5. **Do the docs name the numbers the code uses?** The How-To quotes
    `tools/howto-packages.sh` and `tools/howto-steps.sh`.
    `python3 tools/check-howto-quote.py` fails if a quote drifts.
-   `python3 tools/check-readme-status.py` fails if the README
+   `python3 tools/check-readme-status.py` fails if the `docs/PROOF.md`
    table and `STATUS` disagree.
 6. **If a proved unit changed,** `./prove.sh` passes and
    the item's `proof/item_NN.out` matches that run. No `pragma Annotate`. No

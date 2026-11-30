@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if the README "What is proven" block is not generated text.
+"""Fail if the docs/PROOF.md "What is proven" block is not generated text.
 
 The table and the summary line are built from STATUS. Nothing in
 those rows is typed by hand. The last line is built from
@@ -20,7 +20,7 @@ BEGIN = "<!-- status-table: begin -->"
 END = "<!-- status-table: end -->"
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
+README = ROOT / "docs" / "PROOF.md"
 STATUS = ROOT / "STATUS"
 ASK = ROOT / "proof" / "ask_rule.out"
 
@@ -148,9 +148,9 @@ def extract(readme: str) -> str:
     begin = readme.find(BEGIN)
     end = readme.find(END)
     if begin < 0 or end < 0 or end < begin:
-        sys.exit("README.md is missing the status-table markers")
+        sys.exit("docs/PROOF.md is missing the status-table markers")
     if readme.find(BEGIN, begin + 1) >= 0 or readme.find(END, end + 1) >= 0:
-        sys.exit("README.md has more than one status-table block")
+        sys.exit("docs/PROOF.md has more than one status-table block")
     block = readme[begin + len(BEGIN) : end]
     if not block.startswith("\n") or not block.endswith("\n"):
         sys.exit("status-table markers must each sit on their own line")
@@ -169,7 +169,7 @@ def compare(readme: str, block: str) -> str | None:
         return str(err)
     if got == block:
         return None
-    return "README status table does not match STATUS and proof/ask_rule.out"
+    return "docs/PROOF.md status table does not match STATUS and proof/ask_rule.out"
 
 
 def write_block(block: str) -> None:
@@ -177,13 +177,13 @@ def write_block(block: str) -> None:
     begin = readme.find(BEGIN)
     end = readme.find(END)
     if begin < 0 or end < 0 or end < begin:
-        sys.exit("README.md is missing the status-table markers")
+        sys.exit("docs/PROOF.md is missing the status-table markers")
     updated = readme[: begin + len(BEGIN)] + "\n" + block + readme[end:]
     if updated == readme:
         print("status table already matches")
         return
     README.write_text(updated, encoding="utf-8")
-    print("wrote the status table into README.md")
+    print("wrote the status table into docs/PROOF.md")
 
 
 def splice(readme: str, got: str, replacement: str) -> str:

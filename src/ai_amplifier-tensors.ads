@@ -1,6 +1,6 @@
 --  Vectors, matrices, and the kernels under them.
 --
---  This unit is SPARK. Levels, in short (the README table is the
+--  This unit is SPARK. Levels, in short (the docs/PROOF.md table is the
 --  full list):
 --
 --  Silver. Dot, Mat_Vec, Mat_Mat. No run-time error. Each numeric

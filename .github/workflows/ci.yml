@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: README status table
+      - name: Proof status table
         run: python3 tools/check-readme-status.py --self-test
 
       - uses: actions/setup-node@v4

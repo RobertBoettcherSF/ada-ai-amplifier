@@ -4,7 +4,7 @@ is
 
    pragma Assertion_Policy (Pre => Check, Post => Check);
 
-   --  UTF-8 of the excerpt quoted in the README. Lewis Carroll,
+   --  UTF-8 of the excerpt quoted in docs/REFERENCE.md. Lewis Carroll,
    --  Alice's Adventures in Wonderland (1865), from the opening
    --  through "conversations in it". Then the Grimms' Rotkaeppchen
    --  (Kinder- und Hausmaerchen, 1857), from "Es war einmal" through
