@@ -302,7 +302,7 @@ header comment, whether it is in SPARK.
 `Vector` and `Matrix` carry their shape as a discriminant (`Length`, or
 `Rows` and `Cols`). Components are `Float`, indexed `1 ..` that bound.
 A mix-up of two lengths is a failed `Pre`, not a wrong answer. The
-README tables say which kernel requires which agreement.
+`docs/REFERENCE.md` tables say which kernel requires which agreement.
 
 The page wrappers are the place a bad index is swallowed. The kernels
 under them still check shapes. On the native runtime a failed `Pre`
@@ -320,12 +320,12 @@ agreement. The comparison is a file this build writes.
 It reads coordinates, copies numbers, and sends UTF-8 bytes. On the
 speed panel it passes in two host wall-clock readings. Ada subtracts them.
 It adds up attention weights it already read, when it writes the
-sentence under the heatmap. That sum is named in the README honesty
+sentence under the heatmap. That sum is named in the `docs/PROOF.md` honesty
 list. If the module is missing, not WebAssembly, missing an export, or
 its stamp differs from the badge, the page says "The Ada module did
 not load" and still shows the title and the badge.
 
-The numbers behind the panels are in the README: the 3 by 3 product,
+The numbers behind the panels are in `docs/REFERENCE.md`: the 3 by 3 product,
 the network's seed and datasets, the BPE excerpt, the hand-computed
 attention pass. This tour is the map. That file is the specification.
 
@@ -360,7 +360,7 @@ is proved for the label rule. Reading the logs is not proved.
 CI fails if `STATUS` is not that report, and
 it fails if a built item is missing from `STATUS`. Tested is not
 proved. Item 19 is the reasoning summary set against the
-checked steps. Item 20 is this repository's README: one line per
+checked steps. Item 20 is the item list in `docs/STATUS.md`: one line per
 item, with the label from `STATUS`. Item 21 proved five small
 rules: the accept/reject gate, the step-grade rule, the
 lock-compare rule, the agreement count, and the label rule.
@@ -370,7 +370,7 @@ CI toolchain. A cached archive is used when its checksum
 matches `ci/toolchain.lock`; otherwise the download is
 retried, then the GitHub release asset. A matching checksum
 shows the archive is the pinned one. It does not show that
-the compiler is correct. Item 24 is the README table
+the compiler is correct. Item 24 is the table in `docs/PROOF.md`,
 generated from `STATUS`. CI fails if that table and `STATUS`
 disagree. Ideas inspired by the
 Challenge/Solution split, the comparator, and the independent kernel
@@ -455,7 +455,7 @@ states the component rule and the prover discharged it.
 
 The bounds that make the sums safe are `Summand_Bound` (`1.0E18`),
 `Product_Bound` (`2.0E36`), `Acc_Bound` (`2.0E38`), and `Logit_Bound`
-(`1.0E38`). The README says why each one is that number. A component
+(`1.0E38`). `docs/PROOF.md` says why each one is that number. A component
 outside the bound fails the `Pre`.
 
 The splash, the page wrappers, the MLP, the tokenizer, attention,
