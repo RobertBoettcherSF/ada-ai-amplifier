@@ -1,0 +1,42 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+----------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow                              Provers   Justified   Unproved
+----------------------------------------------------------------------------------------------------------
+Data Dependencies                 4          4                                    .           .          .
+Flow Dependencies                 .          .                                    .           .          .
+Initialization                    .          .                                    .           .          .
+Non-Aliasing                      .          .                                    .           .          .
+Run-time Checks                  34          .     34 (CVC5 7%, Z3 90%, altergo 3%)           .          .
+Assertions                        7          .                               7 (Z3)           .          .
+Functional Contracts             11          .    11 (CVC5 14%, Z3 84%, altergo 1%)           .          .
+LSP Verification                  .          .                                    .           .          .
+Termination                       5          4                               1 (Z3)           .          .
+Concurrency                       .          .                                    .           .          .
+----------------------------------------------------------------------------------------------------------
+Total                            61    8 (13%)                             53 (87%)           .          .
+
+
+max steps used for successful proof: 1440
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 2 units
+in unit ai_amplifier, 1 subprograms and packages out of 1 analyzed
+  AI_Amplifier at ai_amplifier.ads:2 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+in unit ai_amplifier-neuron, 5 subprograms and packages out of 5 analyzed
+  AI_Amplifier.Neuron at ai_amplifier-neuron.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  AI_Amplifier.Neuron.Fire at ai_amplifier-neuron.ads:124 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  AI_Amplifier.Neuron.Layer_Out at ai_amplifier-neuron.ads:144 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (25 checks)
+  AI_Amplifier.Neuron.Product_Sum at ai_amplifier-neuron.ads:77 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (9 checks)
+  AI_Amplifier.Neuron.Weighted_Sum at ai_amplifier-neuron.ads:104 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (18 checks)

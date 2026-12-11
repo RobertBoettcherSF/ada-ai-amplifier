@@ -60,8 +60,8 @@ def self_test(root: Path) -> int:
         print("dropping item 18 still passed", file=sys.stderr)
         return 1
     extra = gpr.replace(
-        '"item_19.adb");',
-        '"item_19.adb",\n            "item_20.adb");',
+        '"item_29.adb");',
+        '"item_29.adb",\n            "item_30.adb");',
         1,
     )
     if extra == gpr or not missing_rows(extra, status):

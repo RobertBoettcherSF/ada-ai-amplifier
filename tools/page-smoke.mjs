@@ -159,7 +159,7 @@ try {
   const status20 = await page.$eval("#backlog li:nth-child(20) .st", (el) => el.textContent.trim());
   assert(status20 === "done", status20);
   const proof = await page.$$eval("#proof tbody tr", (els) => els.map((el) => el.innerText.replace(/\s+/g, " ").trim()));
-  assert(proof.length === 26, "proof rows " + proof.length);
+  assert(proof.length === 30, "proof rows " + proof.length);
   const statusOf = (name) => {
     const row = proof.find((r) => r.slice(0, name.length) === name && (r.length === name.length || r[name.length] === " "));
     return row ? row.slice(name.length).trim() : "";
@@ -172,6 +172,10 @@ try {
   assert(statusOf("Transpose") === "Gold", "transpose " + statusOf("Transpose"));
   assert(statusOf("ReLU") === "Gold", "relu " + statusOf("ReLU"));
   assert(statusOf("Leaky ReLU") === "Gold", "leaky " + statusOf("Leaky ReLU"));
+  assert(statusOf("Fixed-point weighted sum") === "Gold", "neuron sum " + statusOf("Fixed-point weighted sum"));
+  assert(statusOf("Fixed-point ReLU") === "Gold", "neuron relu " + statusOf("Fixed-point ReLU"));
+  assert(statusOf("Fixed-point hard-tanh") === "Gold", "neuron tanh " + statusOf("Fixed-point hard-tanh"));
+  assert(statusOf("Fixed-point layer") === "Gold", "neuron layer " + statusOf("Fixed-point layer"));
   assert(statusOf("Sigmoid") === "Silver", "sigmoid " + statusOf("Sigmoid"));
   assert(statusOf("Tanh") === "Silver", "tanh " + statusOf("Tanh"));
   assert(statusOf("Softmax") === "Silver", "softmax " + statusOf("Softmax"));
@@ -242,6 +246,35 @@ try {
   await page.click("#lrelu-apply");
   const lreluBack = await page.$eval("#lo1", (el) => Number(el.textContent));
   assert(Math.abs(lreluBack - lslope * -2) < 1e-5, "lrelu restored " + lreluBack);
+
+  const neuronProved = await page.$eval("#neuron-proved", (el) => el.textContent);
+  assert(neuronProved.includes("no hidden state"), neuronProved);
+  assert(neuronProved.includes("exact sum"), neuronProved);
+  assert(!neuronProved.toLowerCase().includes("every platform"), neuronProved);
+  const neuronSum = await page.$eval("#neuron-sum", (el) => el.textContent.trim());
+  const neuronOut = await page.$eval("#neuron-out", (el) => el.textContent.trim());
+  assert(neuronSum === "0.25", "neuron sum " + neuronSum);
+  assert(neuronOut === "0.25", "neuron out " + neuronOut);
+  const neuronExact = await page.$eval("#neuron-sum-exact", (el) => el.textContent.trim());
+  assert(neuronExact === "1073741824/4294967296", neuronExact);
+  await page.click("#neuron-tanh");
+  const neuronSame = await page.$eval("#neuron-out", (el) => el.textContent.trim());
+  assert(neuronSame === "0.25", "neuron tanh " + neuronSame);
+  await page.$eval("#n-in1", (el) => { el.value = "0"; });
+  await page.$eval("#n-in2", (el) => { el.value = "0"; });
+  await page.$eval("#n-w1", (el) => { el.value = "0"; });
+  await page.$eval("#n-w2", (el) => { el.value = "0"; });
+  await page.$eval("#n-b", (el) => { el.value = "-32"; });
+  await page.click("#neuron-apply");
+  const neuronNeg = await page.$eval("#neuron-sum", (el) => el.textContent.trim());
+  const neuronClamp = await page.$eval("#neuron-out", (el) => el.textContent.trim());
+  assert(neuronNeg === "-2", "neuron bias sum " + neuronNeg);
+  assert(neuronClamp === "-1", "neuron hard-tanh " + neuronClamp);
+  await page.click("#neuron-relu");
+  const neuronZero = await page.$eval("#neuron-out", (el) => el.textContent.trim());
+  assert(neuronZero === "0", "neuron relu " + neuronZero);
+  const neuronH = await page.$eval("#neuron-apply", (el) => el.getBoundingClientRect().height);
+  assert(neuronH >= 44, "neuron height " + neuronH);
   await page.evaluate(() => document.getElementById("lrelu").scrollIntoView({ block: "center" }));
   await page.screenshot({ path: resolve(shotDir, "leaky.png") });
 
@@ -609,10 +642,10 @@ try {
   const summaryErr = await page.$eval("#summaryerr", (el) => el.hidden);
   assert(summaryErr, "summary error visible");
   const lockedStat = await page.$eval("#lockedstat", (el) => el.textContent);
-  assert(lockedStat.includes("19 of 19 statements passed"), lockedStat);
+  assert(lockedStat.includes("20 of 20 statements passed"), lockedStat);
   assert(lockedStat.includes("cannot tell whether a spec is the right one"), lockedStat);
   const lockedRows = await page.evaluate(() => window.__locked);
-  assert(lockedRows.length === 19, "locked rows " + lockedRows.length);
+  assert(lockedRows.length === 20, "locked rows " + lockedRows.length);
   assert(lockedRows.every((row) => row.status === "pass" && /^[0-9a-f]{64}$/.test(row.fp)), "locked row");
   assert(lockedRows[2].text.includes("14.0") && lockedRows[2].item === 3, lockedRows[2].name);
   assert(lockedRows[0].text.includes("118"), lockedRows[0].text.slice(0, 80));
@@ -620,6 +653,7 @@ try {
   assert(lockedRows[16].item === 17 && lockedRows[16].text.includes("item 17 pass"), lockedRows[16].name);
   assert(lockedRows[17].item === 18 && lockedRows[17].text.includes("item 18 pass"), lockedRows[17].name);
   assert(lockedRows[18].item === 19 && lockedRows[18].text.includes("item 19 pass"), lockedRows[18].name);
+  assert(lockedRows[19].item === 29 && lockedRows[19].text.includes("item 29 pass"), lockedRows[19].name);
   const recheckStat = await page.$eval("#recheckstat", (el) => el.textContent);
   assert(recheckStat.includes("agree on every case"), recheckStat);
   assert(recheckStat.includes("does not prove either checker right"), recheckStat);
@@ -636,11 +670,11 @@ try {
   const recheckErr = await page.$eval("#recheckmiss", (el) => el.textContent.trim());
   assert(recheckErr === "", "recheck disagree " + recheckErr);
   const statusStat = await page.$eval("#statusstat", (el) => el.textContent);
-  assert(statusStat.includes("proved 12 of 19, tested 7, unchecked 0"), statusStat);
+  assert(statusStat.includes("proved 13 of 20, tested 7, unchecked 0"), statusStat);
   assert(statusStat.includes("Tested is not proved"), statusStat);
   const status = await page.evaluate(() => window.__status);
-  assert(status.rows.length === 19, "status rows " + status.rows.length);
-  assert(status.summary === "proved 12 of 19, tested 7, unchecked 0", status.summary);
+  assert(status.rows.length === 20, "status rows " + status.rows.length);
+  assert(status.summary === "proved 13 of 20, tested 7, unchecked 0", status.summary);
   assert(status.rows[0].item === 1 && status.rows[0].label === "proved" && status.rows[0].evidence.includes("checks 14"), JSON.stringify(status.rows[0]));
   assert(status.rows[2].item === 3 && status.rows[2].label === "proved" && status.rows[2].evidence.includes("414") && status.rows[2].evidence.includes("unproved 0"), status.rows[2].evidence);
   assert(status.rows[3].item === 4 && status.rows[3].label === "tested" && status.rows[3].evidence.includes("mlp_test"), status.rows[3].evidence);
@@ -654,8 +688,9 @@ try {
   assert(status.rows[16].item === 17 && status.rows[16].label === "proved" && status.rows[16].evidence.includes("44 of 44") && status.rows[16].evidence.includes("proved for the agreement count"), status.rows[16].evidence);
   assert(status.rows[17].item === 18 && status.rows[17].label === "proved" && status.rows[17].evidence.includes("proved for the label rule") && status.rows[17].evidence.includes("not in this run"), status.rows[17].evidence);
   assert(status.rows[18].item === 19 && status.rows[18].label === "proved" && status.rows[18].evidence.includes("summary 22") && status.rows[18].evidence.includes("unproved 0"), status.rows[18].evidence);
+  assert(status.rows[19].item === 29 && status.rows[19].label === "proved" && status.rows[19].evidence.includes("ai_amplifier-neuron") && status.rows[19].evidence.includes("exact weighted sum") && status.rows[19].evidence.includes("unproved 0"), status.rows[19].evidence);
   const statusCells = await page.$$eval("#statustable tbody tr", (els) => els.map((el) => el.textContent.replace(/\s+/g, " ").trim()));
-  assert(statusCells.length === 19, "status cells " + statusCells.length);
+  assert(statusCells.length === 20, "status cells " + statusCells.length);
   assert(statusCells[6].includes("proved") && statusCells[6].includes("unproved 0"), statusCells[6]);
   await page.evaluate(() => document.getElementById("status").scrollIntoView({ block: "center" }));
   await page.screenshot({ path: resolve(shotDir, "status.png") });
@@ -836,6 +871,8 @@ try {
   assert(await badPage.$eval("#compute", (el) => el.disabled), "compute still enabled");
   assert(await badPage.$eval("#lreluerr", (el) => !el.hidden && el.textContent.includes("no leaky ReLU")), "lrelu down");
   assert(await badPage.$eval("#lrelu-apply", (el) => el.disabled), "lrelu still enabled");
+  assert(await badPage.$eval("#neuronerr", (el) => !el.hidden && el.textContent.includes("no neuron")), "neuron down");
+  assert(await badPage.$eval("#neuron-apply", (el) => el.disabled), "neuron still enabled");
   assert(await badPage.$eval("#mlperr", (el) => !el.hidden && el.textContent.includes("cannot train")), "mlp down");
   assert(await badPage.$eval("#train", (el) => el.disabled), "train still enabled");
   assert(await badPage.$eval("#w-hand", (el) => el.disabled), "weights still enabled");

@@ -14,10 +14,12 @@ is
    Line_Max  : constant := 400;
    Ev_Max    : constant := 800;
    --  Item 16's case count is the specs for items 1 .. 17.
-   --  The report and the summary count items 1 .. 19.
+   --  The report counts items 1 .. 19 and item 29.
+   --  Items 20 .. 28 are not rows.
    Item_Last : constant := 17;
    Report_Last : constant := 19;
-   Proof_Last : constant := 19;
+   Extra_Item : constant := 29;
+   Proof_Last : constant := 29;
 
    type Name_Text is record
       Text : String (1 .. Name_Max) := (others => ' ');
@@ -37,7 +39,7 @@ is
    type Test_Id is
      (T_Version, T_Tensors, T_Mlp, T_Attention, T_Recurse,
       T_Traces, T_Audit, T_Reward, T_Harness, T_Steps,
-      T_Summary, T_Recheck, T_Locked);
+      T_Summary, T_Recheck, T_Locked, T_Neuron);
 
    type Test_Rec is record
       OK        : Boolean := False;
@@ -66,8 +68,8 @@ is
 
    Proofs : array (1 .. Proof_Last) of Proof_Rec;
    Tests  : array (Test_Id) of Test_Rec;
-   Passed : array (1 .. 19) of Boolean := (others => False);
-   Asserts : array (1 .. 19) of Natural := (others => 0);
+   Passed : array (1 .. Extra_Item) of Boolean := (others => False);
+   Asserts : array (1 .. Extra_Item) of Natural := (others => 0);
    Pair_A : array (1 .. 3) of Natural := (others => 0);
    Pair_T : array (1 .. 3) of Natural := (others => 0);
    Pair_On : array (1 .. 3) of Boolean := (others => False);
@@ -409,6 +411,8 @@ is
          return T_Summary;
       elsif Line = "recheck ok" then
          return T_Recheck;
+      elsif Line = "neuron ok" then
+         return T_Neuron;
       else
          return T_Locked;
       end if;
@@ -421,7 +425,8 @@ is
       or else Line = "audit ok" or else Line = "reward ok"
       or else Line = "harness ok" or else Line = "steps ok"
       or else Line = "summary ok"
-      or else Line = "recheck ok" or else Line = "locked ok");
+      or else Line = "recheck ok" or else Line = "neuron ok"
+      or else Line = "locked ok");
 
    function Test_Of_Cases (Token : String) return Test_Id is
    begin
@@ -447,6 +452,8 @@ is
          return T_Summary;
       elsif Token = "recheck_test" then
          return T_Recheck;
+      elsif Token = "neuron_test" then
+         return T_Neuron;
       else
          return T_Version;
       end if;
@@ -495,6 +502,7 @@ is
                        or else Token = "steps_test"
                        or else Token = "summary_test"
                        or else Token = "recheck_test"
+                       or else Token = "neuron_test"
                      then
                         Tests (Id).Cases := Count;
                         Tests (Id).Has_Cases := True;
@@ -521,7 +529,7 @@ is
          begin
             if Starts (Line, "item ") and then Word (Line, 3) = "pass" then
                Num := To_Nat (Word (Line, 2));
-               if Num in 1 .. 19 then
+               if Num in 1 .. Report_Last or else Num = Extra_Item then
                   Passed (Num) := True;
                end if;
             end if;
@@ -1123,6 +1131,30 @@ is
                Add (E, "would take summary_test printing");
                Add (E, " summary ok and spec item_19 pass");
             end if;
+         when Extra_Item =>
+            if Own_Proof (29, "ai_amplifier-neuron")
+              and then Run_Ok (T_Neuron)
+              and then Spec_Ok (29)
+            then
+               K := As_Kind (True, True);
+               Add_Run_Head (E, 29);
+               Add_Unit (E, 29, "ai_amplifier-neuron");
+               Add (E, "; proved for the exact weighted sum; ");
+               Add_Run (E, "neuron_test", T_Neuron);
+               Add (E, " ");
+               Add_Spec (E, 29);
+               Add (E, "; not in this run: ai_amplifier-neuron-demo");
+            elsif Run_Ok (T_Neuron) and then Spec_Ok (29) then
+               K := As_Kind (False, True);
+               Add_Run (E, "neuron_test", T_Neuron);
+               Add (E, " ");
+               Add_Spec (E, 29);
+               Add_Why (E, "the neuron proof file");
+               Add (E, " is missing or unproved");
+            else
+               Add (E, "would take neuron_test printing");
+               Add (E, " neuron ok and spec item_29 pass");
+            end if;
          when others =>
             Add (E, "would take an item in 1 .. 19");
       end case;
@@ -1190,12 +1222,21 @@ is
             end if;
          end;
       end loop;
+      declare
+         Path : constant String :=
+           Prove_Dir & "/item_" & Two (Extra_Item) & ".out";
+      begin
+         if Open_Ok (Path) then
+            Read_Prove (Extra_Item, Path);
+         end if;
+      end;
       Read_Tests (Tests_Path);
       Read_Specs (Specs_Path);
       Read_Recheck (Recheck_Path);
       for N in 1 .. Report_Last loop
          Count_Asserts (Spec_Dir, N);
       end loop;
+      Count_Asserts (Spec_Dir, Extra_Item);
       Files_Ok := True;
    end Load;
 
@@ -1205,7 +1246,9 @@ is
       K : Kind;
       E : Ev;
    begin
-      if Number not in 1 .. Report_Last then
+      if Number not in 1 .. Report_Last
+        and then Number /= Extra_Item
+      then
          return Unchecked;
       end if;
       Classify (Number, K, E);
@@ -1216,7 +1259,9 @@ is
       K : Kind;
       E : Ev;
    begin
-      if Number not in 1 .. Report_Last then
+      if Number not in 1 .. Report_Last
+        and then Number /= Extra_Item
+      then
          return "would take an item in 1 .. 19";
       end if;
       Classify (Number, K, E);
@@ -1239,10 +1284,12 @@ is
    end Kind_Word;
 
    function Summary return String is
-      P, T, U : Natural := 0;
-   begin
-      for N in 1 .. Report_Last loop
-         case Item_Label (N) is
+      P, T, U, N : Natural := 0;
+
+      procedure Count (Number : Positive) is
+      begin
+         N := N + 1;
+         case Item_Label (Number) is
             when Proved =>
                P := P + 1;
             when Tested =>
@@ -1250,21 +1297,31 @@ is
             when Unchecked =>
                U := U + 1;
          end case;
+      end Count;
+   begin
+      for I in 1 .. Report_Last loop
+         Count (I);
       end loop;
-      return "proved " & Trim (P) & " of 19, tested "
+      Count (Extra_Item);
+      return "proved " & Trim (P) & " of " & Trim (N) & ", tested "
         & Trim (T) & ", unchecked " & Trim (U);
    end Summary;
 
    procedure Put_Report is
-   begin
-      for N in 1 .. Report_Last loop
+      procedure Emit (Number : Positive) is
+      begin
          Ada.Text_IO.Put ("item ");
-         Ada.Text_IO.Put (Two (N));
+         Ada.Text_IO.Put (Two (Number));
          Ada.Text_IO.Put (" ");
-         Ada.Text_IO.Put (Kind_Word (Item_Label (N)));
+         Ada.Text_IO.Put (Kind_Word (Item_Label (Number)));
          Ada.Text_IO.Put (" ");
-         Ada.Text_IO.Put_Line (Item_Evidence (N));
+         Ada.Text_IO.Put_Line (Item_Evidence (Number));
+      end Emit;
+   begin
+      for I in 1 .. Report_Last loop
+         Emit (I);
       end loop;
+      Emit (Extra_Item);
       Ada.Text_IO.Put ("summary ");
       Ada.Text_IO.Put_Line (Summary);
    end Put_Report;

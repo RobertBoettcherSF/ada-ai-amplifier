@@ -1,14 +1,14 @@
 # Locked statements
 
-Nineteen specs. Items 1 through 19. Each spec is a small
+Twenty specs. Items 1 through 19, and item 29. Each spec is a small
 Ada program that calls this library and asserts numbers that
 item's tests already check. CI builds those programs and runs
 them. The page shows the source, the SHA-256, and whether this
 build passed.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## The idea, and the licence
 
@@ -25,7 +25,7 @@ statement is a change to a file whose fingerprint is recorded.
 ## What the fingerprint does
 
 `specs/LOCK` stores the SHA-256 of `item_01.adb` through
-`item_19.adb`, including `item_16.adb`. CI hashes the files again. If a spec's bytes are
+`item_19.adb`, and of `item_29.adb`, including `item_16.adb`. CI hashes the files again. If a spec's bytes are
 not the bytes in `specs/LOCK`, the job fails. That is the silent
 edit: a spec that moved, and a lock file that did not.
 

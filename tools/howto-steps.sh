@@ -10,6 +10,7 @@ alr -n build
 ./bin/hello
 ./tools/check-version.sh
 ./bin/tensors_test
+./bin/neuron_test
 ./bin/mlp_test
 ./bin/attention_test
 ./bin/recurse_test

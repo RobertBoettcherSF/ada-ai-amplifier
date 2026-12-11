@@ -141,7 +141,8 @@ def digits_match(left: str, right: str) -> bool:
 
 
 def set_holds(flags: list[bool]) -> bool:
-    if not flags or len(flags) > 19:
+    # 20 matches AI_Amplifier.Lock_Rule.Max_Specs.
+    if not flags or len(flags) > 20:
         return False
     ran = subprocess.run(
         [str(lock_match_exe()), "--all", *("1" if flag else "0" for flag in flags)],

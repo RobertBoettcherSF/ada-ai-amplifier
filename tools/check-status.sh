@@ -26,6 +26,7 @@ if [ "$logs_only" -eq 0 ]; then
     ./bin/steps_test
     ./bin/summary_test
     ./bin/recheck_test obj/gen/recheck-report.txt
+    ./bin/neuron_test
     python3 tools/check-locked.py
     ./tools/check-ask.sh
   ) > obj/gen/tests.out
@@ -39,7 +40,7 @@ if [ "$logs_only" -eq 0 ]; then
   set +e
   (
     set -e
-    for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 19; do
+    for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 19 29; do
       ./bin/item_"$n"
     done
   ) > obj/gen/specs.out
@@ -56,7 +57,7 @@ for need in obj/gen/tests.out obj/gen/specs.out obj/gen/recheck-report.txt \
   proof/item_09.out proof/item_11.out proof/item_12.out \
   proof/item_13.out proof/item_15.out proof/item_16.out \
   proof/item_17.out proof/item_18.out \
-  proof/item_19.out
+  proof/item_19.out proof/item_29.out
 do
   if [ ! -f "$need" ]; then
     echo "missing $need" >&2

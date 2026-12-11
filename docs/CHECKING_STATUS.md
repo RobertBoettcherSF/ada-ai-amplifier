@@ -1,11 +1,11 @@
 # Checking status
 
-Items 1 through 19, each with one label. The label is computed
+Items 1 through 19 and item 29, each with one label. The label is computed
 from this build. The page and `docs/STATUS.md` copy that text.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## The idea, and the licence
 
@@ -28,8 +28,8 @@ own items.
 
 A tested label is not a proof. A proved label is only the units
 named in that row, from that row's own run. The summary counts
-items 1 through 19. On this tree it is
-`proved 12 of 19, tested 7, unchecked 0`.
+items 1 through 19 and item 29. On this tree it is
+`proved 13 of 20, tested 7, unchecked 0`.
 
 ## What the numbers are
 
@@ -85,7 +85,7 @@ back. It does not change the proved label.
 No real model is called. Real-model behaviour stays unchecked.
 A proved or tested label does not cover a real model.
 
-There is no unchecked item among 1–19 on this tree. The summary's
+There is no unchecked item among those rows on this tree. The summary's
 0 is that count. It is not a claim that a real model was run.
 
 ## The file CI checks
@@ -116,7 +116,7 @@ panel says so.
 
 ## This build
 
-proved 12 of 19, tested 7, unchecked 0.
+proved 13 of 20, tested 7, unchecked 0.
 
 | Item | Label | Evidence |
 |---|---|---|
@@ -137,8 +137,9 @@ proved 12 of 19, tested 7, unchecked 0.
 | 15 Checked steps | proved | gnatprove proof/item_15.out summary 8 flow 4 provers 4 unproved 0; unit ai_amplifier-step_rule 5/5 checks 4; proved for the step-grade rule; steps_test cases 16 spec item_15 pass asserts 10; not proved: a step grade recomputes values and is not a proof |
 | 16 Locked statements | proved | gnatprove proof/item_16.out summary 11 flow 2 provers 9 unproved 0; unit ai_amplifier-lock_rule 3/3 checks 9; proved for the lock-compare rule; check-locked cases 17 spec item_16 pass asserts 14; not proved: a fingerprint detects an edit and does not prove the spec |
 | 17 Second checker | proved | gnatprove proof/item_17.out summary 9 flow 2 provers 7 unproved 0; unit ai_amplifier-agree_rule 4/4 checks 7; proved for the agreement count; recheck_test agree 44 of 44, 22 of 22, 12 of 12 spec item_17 pass asserts 18; not proved: agreement of two checkers is not a proof of either |
-| 18 Checking status | proved | gnatprove proof/item_18.out summary 6 flow 3 provers 3 unproved 0; unit ai_amplifier-label_rule 4/4 checks 3; proved for the label rule; spec item_18 asserts 57; not in this run: ai_amplifier-status; not proved: AI_Amplifier.Status is plain Ada and is not a proof target |
+| 18 Checking status | proved | gnatprove proof/item_18.out summary 6 flow 3 provers 3 unproved 0; unit ai_amplifier-label_rule 4/4 checks 3; proved for the label rule; spec item_18 asserts 64; not in this run: ai_amplifier-status; not proved: AI_Amplifier.Status is plain Ada and is not a proof target |
 | 19 Reasoning summary | proved | gnatprove proof/item_19.out summary 22 flow 7 provers 15 unproved 0; unit ai_amplifier-summary_rules 6/6 checks 15; summary_test cases 36 spec item_19 pass asserts 22; not in this run: ai_amplifier-summary |
+| 29 Fixed-point neuron | proved | gnatprove proof/item_29.out summary 61 flow 8 provers 53 unproved 0; unit ai_amplifier-neuron 5/5 checks 53; proved for the exact weighted sum; neuron_test cases 31 spec item_29 pass asserts 16; not in this run: ai_amplifier-neuron-demo |
 
 ## What is proved
 
@@ -157,8 +158,8 @@ do not describe anyone else's proof, and they do not describe a
 live model. A fingerprint, an agreement, and a passing test are
 still tests.
 
-The summary `proved 12 of 19, tested 7, unchecked 0` counts
-items 1 through 19. Item 18 is proved for the label rule.
+The summary `proved 13 of 20, tested 7, unchecked 0` counts
+items 1 through 19 and item 29. Item 18 is proved for the label rule.
 Reading the logs is not proved. Item 19 is proved for
 `ai_amplifier-summary_rules`: `proof/item_19.out` is summary
 22, 15 checks on that unit, unproved 0. The summaries and the

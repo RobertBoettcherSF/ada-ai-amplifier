@@ -1,6 +1,8 @@
 # Changelog
 
-Items 1 through 24 are done. The labels for 1 through 19 are the list in [docs/STATUS.md](docs/STATUS.md). `STATUS` does not label items 20 through 24.
+Items 1 through 24 are done. Item 29 is the fixed-point neuron. Items 25 through 28 are planned and are not started. A voxel grid is not planned. `STATUS` labels items 1 through 19 and item 29. The summary is proved 13 of 20, tested 7, unchecked 0.
+
+29. **Fixed-point neuron — done.** `AI_Amplifier.Neuron`. Values are integers scaled by 2^16. Weights and inputs stay inside ±8 by their types. At most 32 inputs. The weighted sum is the exact sum of the products plus the bias, in a 64-bit accumulator. ReLU and hard-tanh are exact. There is no sigmoid. The flow proof shows no hidden state. A hand-set layer solves XOR. It is not trained. The spec is `specs/item_29.adb`, and `specs/LOCK` records it. This is Robert's own idea. No outside credit.
 
 24. **README update — done.** The README, after items 21–23. The "What is proven" table is generated from `STATUS`. CI fails if that block is not the text `tools/check-readme-status.py` builds. This item is not a built Ada program, so `STATUS` does not label it.
 

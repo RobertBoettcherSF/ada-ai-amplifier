@@ -2,7 +2,7 @@
 
 ## Items
 
-The label on each line is the one `STATUS` prints for this tree. `proved` means that item's own GNATprove run finished with unproved 0 and a positive check count on the named unit. `tested` means the checks named in that row passed, and the row says why that is not a proof. `unchecked` means neither. The summary is **proved 12 of 19, tested 7, unchecked 0**.
+The label on each line is the one `STATUS` prints for this tree. `proved` means that item's own GNATprove run finished with unproved 0 and a positive check count on the named unit. `tested` means the checks named in that row passed, and the row says why that is not a proof. `unchecked` means neither. The summary is **proved 13 of 20, tested 7, unchecked 0**.
 
 1. **proved.** Repo skeleton: crate, visible stamp, native hello, and the WebAssembly target (`AI_Amplifier.Version`).
 2. **tested.** Splash and live page: Ada moves the points, and JavaScript plots them.
@@ -24,6 +24,7 @@ The label on each line is the one `STATUS` prints for this tree. `proved` means 
 18. **proved.** Label rule (`AI_Amplifier.Label_Rule`). `AI_Amplifier.Status` reads the logs and is not in that run.
 19. **proved.** Reasoning summaries checked against the steps (`AI_Amplifier.Summary_Rules`). The summaries were written here.
 20. This README. It is not a built Ada program, so `STATUS` does not label it.
+29. **proved.** Fixed-point neuron and layer (`AI_Amplifier.Neuron`). The weighted sum is the exact sum. The page wrapper is outside that run.
 
 The longer account of each item is in the sections below and in `docs/`.
 
@@ -32,7 +33,7 @@ The longer account of each item is in the sections below and in `docs/`.
 `STATUS` is the report `bin/status_cli` prints from the
 GNATprove summary, the test logs, the locked specs, and the
 item-17 agreement counts. CI fails if that text changes.
-The summary on this tree is **proved 12 of 19, tested 7, unchecked 0**. CI also fails if a built `item_NN.adb` main
+The summary on this tree is **proved 13 of 20, tested 7, unchecked 0**. CI also fails if a built `item_NN.adb` main
 has no row in that file.
 
 | Item | Label | Evidence |
@@ -54,11 +55,12 @@ has no row in that file.
 | 15 Checked steps | proved | gnatprove proof/item_15.out summary 8 flow 4 provers 4 unproved 0; unit ai_amplifier-step_rule 5/5 checks 4; proved for the step-grade rule; steps_test cases 16 spec item_15 pass asserts 10; not proved: a step grade recomputes values and is not a proof |
 | 16 Locked statements | proved | gnatprove proof/item_16.out summary 11 flow 2 provers 9 unproved 0; unit ai_amplifier-lock_rule 3/3 checks 9; proved for the lock-compare rule; check-locked cases 17 spec item_16 pass asserts 14; not proved: a fingerprint detects an edit and does not prove the spec |
 | 17 Second checker | proved | gnatprove proof/item_17.out summary 9 flow 2 provers 7 unproved 0; unit ai_amplifier-agree_rule 4/4 checks 7; proved for the agreement count; recheck_test agree 44 of 44, 22 of 22, 12 of 12 spec item_17 pass asserts 18; not proved: agreement of two checkers is not a proof of either |
-| 18 Checking status | proved | gnatprove proof/item_18.out summary 6 flow 3 provers 3 unproved 0; unit ai_amplifier-label_rule 4/4 checks 3; proved for the label rule; spec item_18 asserts 57; not in this run: ai_amplifier-status; not proved: AI_Amplifier.Status is plain Ada and is not a proof target |
+| 18 Checking status | proved | gnatprove proof/item_18.out summary 6 flow 3 provers 3 unproved 0; unit ai_amplifier-label_rule 4/4 checks 3; proved for the label rule; spec item_18 asserts 64; not in this run: ai_amplifier-status; not proved: AI_Amplifier.Status is plain Ada and is not a proof target |
 | 19 Reasoning summary | proved | gnatprove proof/item_19.out summary 22 flow 7 provers 15 unproved 0; unit ai_amplifier-summary_rules 6/6 checks 15; summary_test cases 36 spec item_19 pass asserts 22; not in this run: ai_amplifier-summary |
+| 29 Fixed-point neuron | proved | gnatprove proof/item_29.out summary 61 flow 8 provers 53 unproved 0; unit ai_amplifier-neuron 5/5 checks 53; proved for the exact weighted sum; neuron_test cases 31 spec item_29 pass asserts 16; not in this run: ai_amplifier-neuron-demo |
 
-The summary line is `proved 12 of 19, tested 7, unchecked 0`.
-It counts items 1 through 19. Item 18 is proved for the label rule. Item 19 is proved. Tested is not proved. Items 9, 11, and 14
+The summary line is `proved 13 of 20, tested 7, unchecked 0`.
+It counts items 1 through 19 and item 29. Item 18 is proved for the label rule. Item 19 is proved. Item 29 is proved for the exact weighted sum. Tested is not proved. Items 9, 11, and 14
 run `--ask` against a stand-in model. No real model is called, so
 real-model behaviour stays unchecked. That does not change the
 proved label. The page reads the same file. JavaScript copies the cells.
