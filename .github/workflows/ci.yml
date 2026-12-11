@@ -63,6 +63,7 @@ jobs:
           ./bin/summary_test
           ./bin/summary_cli
           ./bin/recheck_test
+          ./bin/neuron_test
           ./tools/run-specs.sh
 
       # Level 2, on the SPARK units only. The pinned toolchain step

@@ -5,9 +5,9 @@ grader is `AI_Amplifier.Recheck`. It does not call
 `AI_Amplifier.Traces`, `AI_Amplifier.Audit`, or
 `AI_Amplifier.Steps`.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## The idea, and the licence
 

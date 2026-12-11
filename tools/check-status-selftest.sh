@@ -48,7 +48,7 @@ grep -q 'live-ask unchecked' "$tmp/noask"
 grep -q '^item 09 proved ' "$tmp/noask"
 grep -q '^item 11 proved ' "$tmp/noask"
 grep -q '^item 14 tested ' "$tmp/noask"
-grep -q '^summary proved 12 of 19, tested 7, unchecked 0$' "$tmp/noask"
+grep -q '^summary proved 13 of 20, tested 7, unchecked 0$' "$tmp/noask"
 if grep -q 'tested against a stand-in model' "$tmp/noask"; then
   echo "a missing stand-in log still claimed the stand-in" >&2
   exit 1
@@ -105,7 +105,7 @@ grep -q '^item 18 proved ' "$tmp/good"
 grep -q 'proved for the label rule' "$tmp/good"
 grep -q 'ai_amplifier-label_rule' "$tmp/good"
 grep -q 'not in this run: ai_amplifier-status' "$tmp/good"
-grep -q '^summary proved 12 of 19, tested 7, unchecked 0$' "$tmp/good"
+grep -q '^summary proved 13 of 20, tested 7, unchecked 0$' "$tmp/good"
 mkdir -p "$tmp/proof18"
 cp proof/item_*.out "$tmp/proof18/"
 # A log of the status program is not the label rule.
@@ -126,7 +126,7 @@ if grep -q '^item 18 proved ' "$tmp/statusunit"; then
   exit 1
 fi
 grep -q '^item 18 tested ' "$tmp/statusunit"
-grep -q '^summary proved 11 of 19, tested 8, unchecked 0$' "$tmp/statusunit"
+grep -q '^summary proved 12 of 20, tested 8, unchecked 0$' "$tmp/statusunit"
 cp proof/item_18.out "$tmp/proof18/item_18.out"
 printf '\nunproved\n' >> "$tmp/proof18/item_18.out"
 ./bin/status_cli \

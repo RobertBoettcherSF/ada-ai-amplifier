@@ -1,4 +1,4 @@
---  Checking status for items 1 through 19.
+--  Checking status for items 1 through 19, and item 29.
 --  The summary counts every one of those nineteen.
 --
 --  Plain Ada (SPARK_Mode off). Reading the logs is not
@@ -37,7 +37,7 @@ is
 
    function Item_Evidence (Number : Positive) return String;
 
-   --  "proved X of 19, tested Y, unchecked Z"
+   --  "proved X of N, tested Y, unchecked Z"
    function Summary return String;
 
    procedure Put_Report;

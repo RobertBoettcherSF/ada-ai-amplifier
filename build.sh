@@ -24,7 +24,7 @@ rm -rf obj/wasm && mkdir -p obj/wasm
 cd obj/wasm
 for F in ../../src/*.adb; do
   case $(basename "$F") in
-    hello.adb|tensors_test.adb|mlp_test.adb|attention_test.adb|recurse_test.adb|recurse_cli.adb|traces_test.adb|traces_cli.adb|audit_test.adb|audit_cli.adb|reward_test.adb|reward_cli.adb|harness_test.adb|harness_cli.adb|steps_test.adb|steps_cli.adb|summary_test.adb|summary_cli.adb|recheck_test.adb|ai_amplifier-recheck.adb|ai_amplifier-locked.adb|status_cli.adb|ai_amplifier-status.adb|ask_test.adb|lock_match.adb) continue ;;
+    hello.adb|tensors_test.adb|mlp_test.adb|attention_test.adb|recurse_test.adb|recurse_cli.adb|traces_test.adb|traces_cli.adb|audit_test.adb|audit_cli.adb|reward_test.adb|reward_cli.adb|harness_test.adb|harness_cli.adb|steps_test.adb|steps_cli.adb|summary_test.adb|summary_cli.adb|recheck_test.adb|neuron_test.adb|ai_amplifier-recheck.adb|ai_amplifier-locked.adb|status_cli.adb|ai_amplifier-status.adb|ask_test.adb|lock_match.adb) continue ;;
   esac
   # -gnatw.X: this runtime forbids exception propagation, and the
   # compiler warns that a check would call Last_Chance_Handler. The
@@ -56,6 +56,11 @@ ar x "$T/lib/rts-native/adalib/libgnat.a" s-memcop.o s-memmov.o s-memset.o
   --export=aa_product --export=aa_softmax \
   --export=aa_lrelu_set --export=aa_lrelu_in \
   --export=aa_lrelu_run --export=aa_lrelu_out --export=aa_lrelu_slope \
+  --export=aa_neuron_set_in --export=aa_neuron_set_w \
+  --export=aa_neuron_set_b --export=aa_neuron_set_kind \
+  --export=aa_neuron_run \
+  --export=aa_neuron_sum_len --export=aa_neuron_sum_byte \
+  --export=aa_neuron_out_len --export=aa_neuron_out_byte \
   --export=aa_mlp_reset --export=aa_mlp_set_rate --export=aa_mlp_rate \
   --export=aa_mlp_train --export=aa_mlp_epoch --export=aa_mlp_loss \
   --export=aa_mlp_predict --export=aa_mlp_count \

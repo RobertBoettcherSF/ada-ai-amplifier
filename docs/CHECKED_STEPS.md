@@ -4,9 +4,9 @@ Twelve worked solutions. Two grades. The answer-only grade
 looks at the final number. The step grade accepts a solution
 only when every step matches a value this repository recomputes.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## The idea, and the licences
 

@@ -2,9 +2,9 @@
 
 The idea, and what this repository actually shows.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## The idea
 

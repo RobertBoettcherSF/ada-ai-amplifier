@@ -1,4 +1,4 @@
---  Item 18. The checking status of items 1 through 19.
+--  Item 18. The checking status of items 1 through 19 and item 29.
 --  The labels are computed from the build logs. A tested
 --  label is not a proof. Item 18 is proved for the label
 --  rule only. Reading the logs is still plain Ada. A live
@@ -52,7 +52,7 @@ begin
       pragma Assert (S.Item_Label (N) = Expected (N));
    end loop;
    pragma Assert
-     (S.Summary = "proved 12 of 19, tested 7, unchecked 0");
+     (S.Summary = "proved 13 of 20, tested 7, unchecked 0");
    pragma Assert (S.Item_Label (18) = S.Proved);
    pragma Assert (Has (18, "proof/item_18.out"));
    pragma Assert (Has (18, "unproved 0"));
@@ -107,5 +107,12 @@ begin
    pragma Assert (Has (17, "44 of 44"));
    pragma Assert (Has (17, "22 of 22"));
    pragma Assert (Has (17, "12 of 12"));
+   pragma Assert (S.Item_Label (29) = S.Proved);
+   pragma Assert (Has (29, "proof/item_29.out"));
+   pragma Assert (Has (29, "unproved 0"));
+   pragma Assert (Has (29, "ai_amplifier-neuron"));
+   pragma Assert (Has (29, "proved for the exact weighted sum"));
+   pragma Assert (Has (29, "neuron_test"));
+   pragma Assert (Has (29, "not in this run: ai_amplifier-neuron-demo"));
    Ada.Text_IO.Put_Line ("item 18 pass");
 end Item_18;

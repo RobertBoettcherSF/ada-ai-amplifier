@@ -19,7 +19,7 @@ GitHub Pages from `main`, not with a secret gist.
 
 Items 1 through 24 are done. Item 16 is the locked statements.
 Item 17 is the second checker. Item 18 labels items 1–19
-proved, tested, or unchecked. The summary is proved 12 of 19,
+proved, tested, or unchecked. The summary is proved 13 of 20,
 tested 7, unchecked 0. Item 18 is proved for the label rule.
 Item 19 sets
 a written summary against the checked steps. Item 20 is the
@@ -53,7 +53,7 @@ These four are the same text:
 
 | Place | Text |
 |---|---|
-| `AI_Amplifier.Version.Version_Text` | `v0.24.0-readme` on this tree |
+| `AI_Amplifier.Version.Version_Text` | `v0.25.0-neuron` on this tree |
 | `web/template.html`, the `#ver` badge | the same, so it shows with JavaScript off |
 | `version.txt` | the same, one line |
 | `alire.toml` `version` | the same without the leading `v` |
@@ -64,7 +64,7 @@ Bump the stamp when the page, or the Ada a visitor runs, would differ.
 Do not reuse a stamp. Pages deploys from `main` only, so the bump lands
 with the change that deploys. The link you send is
 
-`https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme`
+`https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron`
 
 with `?v=` set to the stamp without the leading `v`. Before you say
 that stamp is live, fetch the page and `version.txt` and see the text

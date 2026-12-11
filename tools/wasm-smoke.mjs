@@ -47,7 +47,7 @@ function fail(msg) {
 }
 const need = ["aa_splash_reset", "aa_splash_tick", "aa_step", "aa_count", "aa_get",
   "aa_set_m", "aa_get_m", "aa_set_v", "aa_get_v", "aa_tensor_run", "aa_product", "aa_softmax",
-  "aa_lrelu_set", "aa_lrelu_in", "aa_lrelu_run", "aa_lrelu_out", "aa_lrelu_slope"];
+    "aa_lrelu_set", "aa_lrelu_in", "aa_lrelu_run", "aa_lrelu_out", "aa_lrelu_slope", "aa_neuron_set_in", "aa_neuron_set_w", "aa_neuron_set_b", "aa_neuron_set_kind", "aa_neuron_run", "aa_neuron_sum_len", "aa_neuron_sum_byte", "aa_neuron_out_len", "aa_neuron_out_byte"];
 for (const name of need) {
   if (typeof exp[name] !== "function") fail("missing export " + name);
 }
@@ -657,12 +657,41 @@ if (exp.aa_st_which() !== 2) fail("wasm steps select clamp");
 exp.aa_st_select(11);
 if (exp.aa_st_bad() !== 0 || exp.aa_st_which() !== 11) fail("wasm steps sum");
 if (exp.aa_st_row_len(0) !== 0 || exp.aa_st_name_byte(1, 0) !== 0) fail("wasm steps clamp");
+const neuronNeed = ["aa_neuron_set_in", "aa_neuron_set_w", "aa_neuron_set_b", "aa_neuron_set_kind", "aa_neuron_run", "aa_neuron_sum_len", "aa_neuron_sum_byte", "aa_neuron_out_len", "aa_neuron_out_byte"];
+for (const name of neuronNeed) {
+  if (typeof exp[name] !== "function") fail("missing export " + name);
+}
+exp.aa_neuron_set_in(1, 16);
+exp.aa_neuron_set_in(2, 8);
+exp.aa_neuron_set_in(3, 4);
+exp.aa_neuron_set_w(1, 16);
+exp.aa_neuron_set_w(2, -16);
+exp.aa_neuron_set_b(-4);
+exp.aa_neuron_set_b(10000);
+exp.aa_neuron_set_kind(0);
+exp.aa_neuron_run();
+const neuronSum = rwText(() => exp.aa_neuron_sum_len(), (p) => exp.aa_neuron_sum_byte(p));
+const neuronOut = rwText(() => exp.aa_neuron_out_len(), (p) => exp.aa_neuron_out_byte(p));
+if (!neuronSum.startsWith("0.25\n") || !neuronOut.startsWith("0.25\n")) {
+  fail("neuron open " + JSON.stringify(neuronSum) + " " + JSON.stringify(neuronOut));
+}
+if (exp.aa_neuron_sum_byte(0) !== 0) fail("neuron byte clamp");
+exp.aa_neuron_set_in(1, 0);
+exp.aa_neuron_set_in(2, 0);
+exp.aa_neuron_set_w(1, 0);
+exp.aa_neuron_set_w(2, 0);
+exp.aa_neuron_set_b(-32);
+exp.aa_neuron_set_kind(1);
+exp.aa_neuron_run();
+const neuronNeg = rwText(() => exp.aa_neuron_out_len(), (p) => exp.aa_neuron_out_byte(p));
+if (!neuronNeg.startsWith("-1\n")) fail("neuron hard-tanh " + JSON.stringify(neuronNeg));
+
 const lkNeed = ["aa_lk_count", "aa_lk_item", "aa_lk_name_len", "aa_lk_name_byte", "aa_lk_text_len", "aa_lk_text_byte", "aa_lk_fp_len", "aa_lk_fp_byte", "aa_lk_status_len", "aa_lk_status_byte", "aa_lk_stat_len", "aa_lk_stat_byte"];
 for (const name of lkNeed) {
   if (typeof exp[name] !== "function") fail("missing export " + name);
 }
-if (exp.aa_lk_count() !== 19) fail("wasm locked count " + exp.aa_lk_count());
-if (exp.aa_lk_item(0) !== 0 || exp.aa_lk_name_byte(1, 0) !== 0 || exp.aa_lk_text_byte(20, 1) !== 0) {
+if (exp.aa_lk_count() !== 20) fail("wasm locked count " + exp.aa_lk_count());
+if (exp.aa_lk_item(0) !== 0 || exp.aa_lk_name_byte(1, 0) !== 0 || exp.aa_lk_text_byte(21, 1) !== 0) {
   fail("wasm locked clamp");
 }
 if (exp.aa_lk_item(16) !== 16) fail("wasm locked item 16 " + exp.aa_lk_item(16));
@@ -690,7 +719,7 @@ const item18 = rwText(() => exp.aa_lk_text_len(18), (p) => exp.aa_lk_text_byte(1
 const item18fp = rwText(() => exp.aa_lk_fp_len(18), (p) => exp.aa_lk_fp_byte(18, p));
 const item18hash = createHash("sha256").update(readFileSync(new URL("specs/item_18.adb", root))).digest("hex");
 if (!item18.includes("item 18 pass") || item18fp !== item18hash) fail("wasm locked item 18");
-if (!lkStat.includes("19 of 19 statements passed") || !lkStat.includes("cannot tell whether a spec is the right one")) {
+if (!lkStat.includes("20 of 20 statements passed") || !lkStat.includes("cannot tell whether a spec is the right one")) {
   fail("wasm locked stat " + lkStat);
 }
 const item19 = rwText(() => exp.aa_lk_text_len(19), (p) => exp.aa_lk_text_byte(19, p));

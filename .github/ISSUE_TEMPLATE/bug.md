@@ -6,7 +6,7 @@ title: ""
 
 ## Stamp
 
-The yellow badge, bottom right. Example: `v0.24.0-readme`.
+The yellow badge, bottom right. Example: `v0.25.0-neuron`.
 
 ## What you expected
 

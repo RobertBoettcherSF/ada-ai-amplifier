@@ -4,9 +4,9 @@ Items 9, 11, and 14 can call a chat endpoint from the native
 programs. CI does not call a real model. It runs those three
 commands against a stand-in on the same machine.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 ## What the stand-in is
 
@@ -78,5 +78,5 @@ the verdict rule. Item 14 stays tested. A stand-in log does
 not satisfy the proved rule. Removing `proof/item_09.out`
 drops that proved label even when `ask-standin ok` is present.
 Removing the `ask-standin ok` line puts `live-ask unchecked`
-back, and the summary stays proved 12 of 19, tested 7,
+back, and the summary stays proved 13 of 20, tested 7,
 unchecked 0.

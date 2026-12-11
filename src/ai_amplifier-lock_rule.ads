@@ -16,7 +16,7 @@ is
 
    type Hex is array (Hex_Index) of Character;
 
-   Max_Specs : constant := 19;
+   Max_Specs : constant := 20;
 
    subtype Spec_Index is Positive range 1 .. Max_Specs;
 

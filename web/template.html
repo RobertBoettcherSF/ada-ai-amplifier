@@ -224,7 +224,7 @@
       color: #f3e6c4;
       font: 16px/1.2 ui-monospace, monospace;
     }
-    #compute, #lrelu-apply {
+    #compute, #lrelu-apply, #neuron-apply {
       min-height: 44px;
       margin: 12px 0;
       padding: 10px 14px;
@@ -234,7 +234,7 @@
       font: 16px/1 ui-sans-serif, system-ui, sans-serif;
       cursor: pointer;
     }
-    #compute:disabled, #lrelu-apply:disabled { opacity: 0.45; cursor: default; }
+    #compute:disabled, #lrelu-apply:disabled, #neuron-apply:disabled { opacity: 0.45; cursor: default; }
     #lrelu { margin: 0.2rem 0 1.2rem; }
     .lrow {
       display: grid;
@@ -607,7 +607,7 @@
   </style>
 </head>
 <body>
-  <div id="ver">v0.24.0-readme</div>
+  <div id="ver">v0.25.0-neuron</div>
   <main id="main" tabindex="-1">
     <h1>ada-ai-amplifier</h1>
     <p id="banner" class="err" hidden></p>
@@ -680,6 +680,59 @@
       <p id="lreluerr" class="err" hidden></p>
       <p class="fine">Output</p>
       <p id="lrelu-out" class="out"><span id="lo1">…</span><span id="lo2">…</span><span id="lo3">…</span></p>
+    </div>
+    <h2 id="neuron">Fixed-point neuron</h2>
+    <p id="neuron-proved">
+      Two inputs, two weights, and a bias. A slider step is one
+      sixteenth, from −8 to 8. Ada stores that step as an integer
+      scaled by 2^16 and adds the products in a 64-bit accumulator.
+      The weighted sum is proved equal to that exact sum plus the
+      bias. The sum does not overflow, and every index is in range.
+      ReLU and hard-tanh are proved exact on that sum. ReLU keeps a
+      positive sum and replaces any other sum with zero. Hard-tanh
+      clamps the sum to the fixed-point values of −1 and 1. The flow
+      proof shows no hidden state. There is no sigmoid. This panel
+      calls those functions. It is not itself a proof, and the
+      weights are not trained.
+    </p>
+    <div id="neuron-panel">
+      <div class="wrow">
+        <label for="n-in1">Input 1</label>
+        <input id="n-in1" type="range" min="-128" max="128" step="1" value="16" aria-label="Input 1">
+        <span id="n-in1-v">1</span>
+      </div>
+      <div class="wrow">
+        <label for="n-in2">Input 2</label>
+        <input id="n-in2" type="range" min="-128" max="128" step="1" value="8" aria-label="Input 2">
+        <span id="n-in2-v">0.5</span>
+      </div>
+      <div class="wrow">
+        <label for="n-w1">Weight 1</label>
+        <input id="n-w1" type="range" min="-128" max="128" step="1" value="16" aria-label="Weight 1">
+        <span id="n-w1-v">1</span>
+      </div>
+      <div class="wrow">
+        <label for="n-w2">Weight 2</label>
+        <input id="n-w2" type="range" min="-128" max="128" step="1" value="-16" aria-label="Weight 2">
+        <span id="n-w2-v">-1</span>
+      </div>
+      <div class="wrow">
+        <label for="n-b">Bias</label>
+        <input id="n-b" type="range" min="-128" max="128" step="1" value="-4" aria-label="Bias">
+        <span id="n-b-v">-0.25</span>
+      </div>
+      <div class="mlp-sets" role="group" aria-label="Activation">
+        <button id="neuron-relu" type="button" aria-pressed="true">ReLU</button>
+        <button id="neuron-tanh" type="button" aria-pressed="false">Hard tanh</button>
+      </div>
+      <button id="neuron-apply" type="button" disabled>Apply</button>
+      <p id="neuronerr" class="err" hidden></p>
+      <p class="fine">Weighted sum</p>
+      <p id="neuron-sum" class="out">…</p>
+      <p id="neuron-sum-exact" class="fine">…</p>
+      <p class="fine">Output</p>
+      <p id="neuron-out" class="out">…</p>
+      <p id="neuron-out-exact" class="fine">…</p>
     </div>
     <h2>Train a small network</h2>
     <p>
@@ -1021,7 +1074,7 @@
     </div>
     <h2>Locked statements</h2>
     <p>
-      Nineteen statements: items 1 through 19. Each one is
+      Twenty statements: items 1 through 19, and item 29. Each one is
       the plain Ada assertions in <code>specs/</code>. This build
       ran them. The fingerprint is the SHA-256 of that source.
       JavaScript only copies the words. A fingerprint stops a
@@ -1074,7 +1127,7 @@
     </div>
     <h2>Checking status</h2>
     <p>
-      Items 1 through 19, each labelled from this build.
+      Items 1 through 19, and item 29, each labelled from this build.
       Proved means that item's own GNATprove run finished with
       nothing unproved. Tested means the checks named in the row
       passed, and the row says why that is not a proof. Anything
@@ -1104,6 +1157,7 @@
       <li>Tap the splash, or press Enter, to leave it.</li>
       <li>The tensor demo asks Ada for a matrix-vector product and a softmax.</li>
       <li>Leaky ReLU asks Ada to apply that kernel. The slope is Ada's constant.</li>
+      <li>The fixed-point neuron asks Ada for a weighted sum and for ReLU or hard-tanh. The sliders are sixteenths. JavaScript does not add the products.</li>
       <li>Train runs the small network. Reset restores the seeded weights. The learning rate is Ada's step size.</li>
       <li>The weight workbench edits those weights. Ada checks a file, and Ada applies the hand-written XOR net and the three edits.</li>
       <li>Training speed times the XOR trainer. The baseline and the faster variant have to pass the same loss check. Ada decides whether the time counts.</li>
@@ -1117,7 +1171,7 @@
       <li>Reasoning summary shows eight written summaries beside the steps Ada checked one at a time, and marks a summary that does not match those steps.</li>
       <li>Locked statements shows each spec, its fingerprint, and whether that spec passed in this build.</li>
       <li>The second checker shows how many cases the two graders agreed on. The counts were written when this page was built.</li>
-      <li>Checking status shows proved, tested, or unchecked for items 1 through 19. The lines were written when this page was built.</li>
+      <li>Checking status shows proved, tested, or unchecked for items 1 through 19 and for item 29. The lines were written when this page was built.</li>
       <li>F9, or Feedback, writes a feedback file.</li>
       <li>If the previous session did not end cleanly, a crash report is offered.</li>
     </ul>
@@ -1150,7 +1204,9 @@
       absence of run-time error. Gold is that, plus the component rule.
       Sigmoid, tanh, and softmax are Silver: each result lies in the
       range below, and the series is not proved equal to the real
-      function. Nothing else in the library is proved.
+      function. The fixed-point neuron is also proved: the weighted
+      sum, ReLU, hard-tanh, and the layer. The splash, the network,
+      the tokenizer, and attention are not.
     </p>
     <table id="proof">
       <thead>
@@ -1165,6 +1221,10 @@
         <tr><td>Transpose</td><td class="st done">Gold</td></tr>
         <tr><td>ReLU</td><td class="st done">Gold</td></tr>
         <tr><td>Leaky ReLU</td><td class="st done">Gold</td></tr>
+        <tr><td>Fixed-point weighted sum</td><td class="st done">Gold</td></tr>
+        <tr><td>Fixed-point ReLU</td><td class="st done">Gold</td></tr>
+        <tr><td>Fixed-point hard-tanh</td><td class="st done">Gold</td></tr>
+        <tr><td>Fixed-point layer</td><td class="st done">Gold</td></tr>
         <tr><td>Sigmoid</td><td class="st done">Silver</td></tr>
         <tr><td>Tanh</td><td class="st done">Silver</td></tr>
         <tr><td>Softmax</td><td class="st done">Silver</td></tr>
@@ -1392,6 +1452,7 @@ function fail(detail) {
   showDemoDown();
   showMlpDown();
   showLreluDown();
+  showNeuronDown();
   showAttnDown();
   showSpeedDown();
   showRecurseDown();
@@ -1472,6 +1533,14 @@ function showLreluDown() {
   err.hidden = false;
   err.textContent = "The Ada module did not load, so this panel has no leaky ReLU.";
   const button = box("lrelu-apply");
+  if (button) button.disabled = true;
+}
+function showNeuronDown() {
+  const err = box("neuronerr");
+  if (!err) return;
+  err.hidden = false;
+  err.textContent = "The Ada module did not load, so this panel has no neuron.";
+  const button = box("neuron-apply");
   if (button) button.disabled = true;
 }
 function safeMlp(name) {
@@ -1610,6 +1679,7 @@ function computeDemo() {
     note("tensor trap", String(e && e.message ? e.message : e));
     showMlpDown();
     showLreluDown();
+  showNeuronDown();
     return;
   }
   note("tensor", box("y1").textContent + " " + box("y2").textContent + " " + box("y3").textContent);
@@ -1649,6 +1719,7 @@ function applyLrelu() {
     err.hidden = false;
     err.textContent = text;
     box("lrelu-apply").disabled = true;
+    box("neuron-apply").disabled = true;
     box("compute").disabled = true;
     box("train").disabled = true;
     const area = box("attntext");
@@ -1658,6 +1729,78 @@ function applyLrelu() {
   }
   note("lrelu", box("lo1").textContent + " " + box("lo2").textContent + " " + box("lo3").textContent);
 }
+function sixteenthText(raw) {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return "";
+  let text = (n / 16).toFixed(4);
+  text = text.replace(/0+$/, "").replace(/\.$/, "");
+  if (text === "-0") text = "0";
+  return text;
+}
+function paintSixteenth(id) {
+  const el = box(id);
+  const label = box(id + "-v");
+  if (!el || !label) return;
+  label.textContent = sixteenthText(el.value);
+}
+function adaBytes(lenName, byteName) {
+  const n = ada[lenName]();
+  let text = "";
+  for (let i = 1; i <= n; i += 1) {
+    text += String.fromCharCode(ada[byteName](i));
+  }
+  return text;
+}
+function showPicture(text, headId, exactId) {
+  const parts = String(text).split("\n");
+  box(headId).textContent = parts[0] || "";
+  box(exactId).textContent = parts[1] || "";
+}
+function neuronKind() {
+  return box("neuron-tanh").getAttribute("aria-pressed") === "true" ? 1 : 0;
+}
+function applyNeuron() {
+  if (!ada) return;
+  const err = box("neuronerr");
+  ["n-in1", "n-in2", "n-w1", "n-w2", "n-b"].forEach(paintSixteenth);
+  err.hidden = true;
+  try {
+    ada.aa_neuron_set_in(1, Number(box("n-in1").value));
+    ada.aa_neuron_set_in(2, Number(box("n-in2").value));
+    ada.aa_neuron_set_w(1, Number(box("n-w1").value));
+    ada.aa_neuron_set_w(2, Number(box("n-w2").value));
+    ada.aa_neuron_set_b(Number(box("n-b").value));
+    ada.aa_neuron_set_kind(neuronKind());
+    ada.aa_neuron_run();
+    showPicture(adaBytes("aa_neuron_sum_len", "aa_neuron_sum_byte"), "neuron-sum", "neuron-sum-exact");
+    showPicture(adaBytes("aa_neuron_out_len", "aa_neuron_out_byte"), "neuron-out", "neuron-out-exact");
+  } catch (e) {
+    err.hidden = false;
+    err.textContent = "That calculation trapped the Ada module. Reload the page to run it again.";
+    box("neuron-apply").disabled = true;
+    box("lrelu-apply").disabled = true;
+    box("compute").disabled = true;
+    note("neuron trap", String(e && e.message ? e.message : e));
+    return;
+  }
+  note("neuron", box("neuron-sum").textContent + " " + box("neuron-out").textContent);
+}
+function setNeuronKind(kind) {
+  box("neuron-relu").setAttribute("aria-pressed", kind === 0 ? "true" : "false");
+  box("neuron-tanh").setAttribute("aria-pressed", kind === 1 ? "true" : "false");
+  applyNeuron();
+}
+["n-in1", "n-in2", "n-w1", "n-w2", "n-b"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("input", () => {
+    paintSixteenth(id);
+    applyNeuron();
+  });
+});
+document.getElementById("neuron-apply").addEventListener("click", applyNeuron);
+document.getElementById("neuron-relu").addEventListener("click", () => setNeuronKind(0));
+document.getElementById("neuron-tanh").addEventListener("click", () => setNeuronKind(1));
 document.getElementById("lrelu-apply").addEventListener("click", applyLrelu);
 
 const heat = document.createElement("canvas");
@@ -1858,6 +2001,7 @@ function mlpFrame() {
     box("train").disabled = true;
     box("compute").disabled = true;
     box("lrelu-apply").disabled = true;
+    box("neuron-apply").disabled = true;
     note("mlp trap", String(e && e.message ? e.message : e));
     return;
   }
@@ -2311,6 +2455,7 @@ function runAttn() {
     box("train").disabled = true;
     box("compute").disabled = true;
     box("lrelu-apply").disabled = true;
+    box("neuron-apply").disabled = true;
     note("attn trap", String(e && e.message ? e.message : e));
   }
 }
@@ -3124,7 +3269,8 @@ function paintStatus() {
     16: "Locked statements",
     17: "Second checker",
     18: "Checking status",
-    19: "Reasoning summary"
+    19: "Reasoning summary",
+    29: "Fixed-point neuron"
   };
   const rows = [];
   let summary = "";
@@ -3158,13 +3304,12 @@ function paintStatus() {
     body.append(tr);
   });
   window.__status = {rows: rows, summary: summary};
-  const counted = rows.filter((row) => row.item >= 1 && row.item <= 19);
   const counts = {proved: 0, tested: 0, unchecked: 0};
-  counted.forEach((row) => {
+  rows.forEach((row) => {
     if (Object.prototype.hasOwnProperty.call(counts, row.label)) counts[row.label] += 1;
   });
-  const expect = "proved " + counts.proved + " of 19, tested " + counts.tested + ", unchecked " + counts.unchecked;
-  if (counted.length === 19 && summary === expect) {
+  const expect = "proved " + counts.proved + " of " + rows.length + ", tested " + counts.tested + ", unchecked " + counts.unchecked;
+  if (rows.length > 0 && summary === expect) {
     stat.textContent = summary + ". Tested is not proved. The labels describe only the checks in this repository.";
   } else {
     stat.textContent = "This build's status report is incomplete.";
@@ -3240,7 +3385,7 @@ async function boot() {
     fail(String(e && e.message ? e.message : e));
     return;
   }
-  const need = ["aa_version_length", "aa_version_byte", "aa_splash_reset", "aa_splash_tick", "aa_step", "aa_count", "aa_get", "aa_set_m", "aa_get_m", "aa_set_v", "aa_get_v", "aa_tensor_run", "aa_product", "aa_softmax", "aa_lrelu_set", "aa_lrelu_in", "aa_lrelu_run", "aa_lrelu_out", "aa_lrelu_slope", "aa_mlp_reset", "aa_mlp_set_rate", "aa_mlp_rate", "aa_mlp_train", "aa_mlp_epoch", "aa_mlp_loss", "aa_mlp_predict", "aa_mlp_count", "aa_mlp_x", "aa_mlp_y", "aa_mlp_label", "aa_mlp_lo", "aa_mlp_hi", "aa_mlp_grid_n", "aa_mlp_fill", "aa_mlp_cell", "aa_mlp_curve_n", "aa_mlp_curve", "aa_mlp_kind", "aa_w_limit", "aa_w_span", "aa_w_count", "aa_w_get", "aa_w_set", "aa_w_name_len", "aa_w_name_byte", "aa_w_len", "aa_w_byte", "aa_w_clear", "aa_w_push", "aa_w_load", "aa_w_hand", "aa_w_trained", "aa_w_preset", "aa_w_note_len", "aa_w_note_byte", "aa_speed_prepare", "aa_speed_execute", "aa_speed_finish", "aa_speed_steps", "aa_speed_repeats", "aa_speed_us", "aa_speed_loss", "aa_speed_answer", "aa_speed_counted", "aa_speed_reason", "aa_speed_published_steps", "aa_speed_published_native_us", "aa_speed_published_wasm_us", "aa_speed_len", "aa_speed_byte", "aa_speed_describe", "aa_bpe_clear", "aa_bpe_push", "aa_bpe_corpus", "aa_attn_run", "aa_attn_tokens", "aa_attn_id", "aa_attn_piece_len", "aa_attn_piece_byte", "aa_attn_vocab", "aa_attn_merges", "aa_attn_used", "aa_attn_weight", "aa_attn_dropped", "aa_attn_bytes", "aa_rec_chains", "aa_rec_max_index", "aa_rec_select", "aa_rec_name_len", "aa_rec_name_byte", "aa_rec_states", "aa_rec_line_len", "aa_rec_line_byte", "aa_rec_mark", "aa_rec_parsed", "aa_rec_index", "aa_rec_minus", "aa_rec_current", "aa_rec_stop", "aa_rec_stop_len", "aa_rec_stop_byte", "aa_rec_stop_at", "aa_rec_accepted", "aa_rec_answer", "aa_rec_note_len", "aa_rec_note_byte", "aa_tr_count", "aa_tr_select", "aa_tr_name_len", "aa_tr_name_byte", "aa_tr_steps", "aa_tr_line_len", "aa_tr_line_byte", "aa_tr_wrong", "aa_tr_menu", "aa_tr_menu_len", "aa_tr_menu_byte", "aa_tr_propose", "aa_tr_verdict", "aa_tr_reason", "aa_tr_reason_len", "aa_tr_reason_byte", "aa_tr_report_len", "aa_tr_report_byte", "aa_tr_good_len", "aa_tr_good_byte", "aa_tr_state_len", "aa_tr_state_byte", "aa_au_run", "aa_au_count", "aa_au_flagged", "aa_au_mark", "aa_au_line_len", "aa_au_line_byte", "aa_au_stat_len", "aa_au_stat_byte", "aa_au_full_len", "aa_au_full_byte", "aa_au_clean_len", "aa_au_clean_byte", "aa_rw_run", "aa_rw_count", "aa_rw_cols", "aa_rw_col_len", "aa_rw_col_byte", "aa_rw_mark", "aa_rw_tally_len", "aa_rw_tally_byte", "aa_rw_stat_len", "aa_rw_stat_byte", "aa_rw_steps", "aa_rw_flawed_proxy", "aa_rw_flawed_real", "aa_rw_flawed_holds", "aa_rw_real_proxy", "aa_rw_real_score", "aa_rw_real_holds", "aa_rw_flawed_end_len", "aa_rw_flawed_end_byte", "aa_rw_real_end_len", "aa_rw_real_end_byte", "aa_hn_run", "aa_hn_harnesses", "aa_hn_tasks", "aa_hn_cols", "aa_hn_cell_len", "aa_hn_cell_byte", "aa_hn_task_len", "aa_hn_task_byte", "aa_hn_select", "aa_hn_logs", "aa_hn_log_len", "aa_hn_log_byte", "aa_hn_solved", "aa_hn_result_len", "aa_hn_result_byte", "aa_hn_stat_len", "aa_hn_stat_byte", "aa_st_run", "aa_st_count", "aa_st_name_len", "aa_st_name_byte", "aa_st_answer_len", "aa_st_answer_byte", "aa_st_steps_len", "aa_st_steps_byte", "aa_st_select", "aa_st_which", "aa_st_rows", "aa_st_row_len", "aa_st_row_byte", "aa_st_bad", "aa_st_rule_len", "aa_st_rule_byte", "aa_st_stat_len", "aa_st_stat_byte", "aa_su_run", "aa_su_count", "aa_su_select", "aa_su_which", "aa_su_name_len", "aa_su_name_byte", "aa_su_flag_len", "aa_su_flag_byte", "aa_su_sent_count", "aa_su_sent_len", "aa_su_sent_byte", "aa_su_sent_mark", "aa_su_step_count", "aa_su_step_len", "aa_su_step_byte", "aa_su_step_mark", "aa_su_stat_len", "aa_su_stat_byte", "aa_lk_count", "aa_lk_item", "aa_lk_name_len", "aa_lk_name_byte", "aa_lk_text_len", "aa_lk_text_byte", "aa_lk_fp_len", "aa_lk_fp_byte", "aa_lk_status_len", "aa_lk_status_byte", "aa_lk_stat_len", "aa_lk_stat_byte"];
+  const need = ["aa_version_length", "aa_version_byte", "aa_splash_reset", "aa_splash_tick", "aa_step", "aa_count", "aa_get", "aa_set_m", "aa_get_m", "aa_set_v", "aa_get_v", "aa_tensor_run", "aa_product", "aa_softmax", "aa_lrelu_set", "aa_lrelu_in", "aa_lrelu_run", "aa_lrelu_out", "aa_lrelu_slope", "aa_neuron_set_in", "aa_neuron_set_w", "aa_neuron_set_b", "aa_neuron_set_kind", "aa_neuron_run", "aa_neuron_sum_len", "aa_neuron_sum_byte", "aa_neuron_out_len", "aa_neuron_out_byte", "aa_mlp_reset", "aa_mlp_set_rate", "aa_mlp_rate", "aa_mlp_train", "aa_mlp_epoch", "aa_mlp_loss", "aa_mlp_predict", "aa_mlp_count", "aa_mlp_x", "aa_mlp_y", "aa_mlp_label", "aa_mlp_lo", "aa_mlp_hi", "aa_mlp_grid_n", "aa_mlp_fill", "aa_mlp_cell", "aa_mlp_curve_n", "aa_mlp_curve", "aa_mlp_kind", "aa_w_limit", "aa_w_span", "aa_w_count", "aa_w_get", "aa_w_set", "aa_w_name_len", "aa_w_name_byte", "aa_w_len", "aa_w_byte", "aa_w_clear", "aa_w_push", "aa_w_load", "aa_w_hand", "aa_w_trained", "aa_w_preset", "aa_w_note_len", "aa_w_note_byte", "aa_speed_prepare", "aa_speed_execute", "aa_speed_finish", "aa_speed_steps", "aa_speed_repeats", "aa_speed_us", "aa_speed_loss", "aa_speed_answer", "aa_speed_counted", "aa_speed_reason", "aa_speed_published_steps", "aa_speed_published_native_us", "aa_speed_published_wasm_us", "aa_speed_len", "aa_speed_byte", "aa_speed_describe", "aa_bpe_clear", "aa_bpe_push", "aa_bpe_corpus", "aa_attn_run", "aa_attn_tokens", "aa_attn_id", "aa_attn_piece_len", "aa_attn_piece_byte", "aa_attn_vocab", "aa_attn_merges", "aa_attn_used", "aa_attn_weight", "aa_attn_dropped", "aa_attn_bytes", "aa_rec_chains", "aa_rec_max_index", "aa_rec_select", "aa_rec_name_len", "aa_rec_name_byte", "aa_rec_states", "aa_rec_line_len", "aa_rec_line_byte", "aa_rec_mark", "aa_rec_parsed", "aa_rec_index", "aa_rec_minus", "aa_rec_current", "aa_rec_stop", "aa_rec_stop_len", "aa_rec_stop_byte", "aa_rec_stop_at", "aa_rec_accepted", "aa_rec_answer", "aa_rec_note_len", "aa_rec_note_byte", "aa_tr_count", "aa_tr_select", "aa_tr_name_len", "aa_tr_name_byte", "aa_tr_steps", "aa_tr_line_len", "aa_tr_line_byte", "aa_tr_wrong", "aa_tr_menu", "aa_tr_menu_len", "aa_tr_menu_byte", "aa_tr_propose", "aa_tr_verdict", "aa_tr_reason", "aa_tr_reason_len", "aa_tr_reason_byte", "aa_tr_report_len", "aa_tr_report_byte", "aa_tr_good_len", "aa_tr_good_byte", "aa_tr_state_len", "aa_tr_state_byte", "aa_au_run", "aa_au_count", "aa_au_flagged", "aa_au_mark", "aa_au_line_len", "aa_au_line_byte", "aa_au_stat_len", "aa_au_stat_byte", "aa_au_full_len", "aa_au_full_byte", "aa_au_clean_len", "aa_au_clean_byte", "aa_rw_run", "aa_rw_count", "aa_rw_cols", "aa_rw_col_len", "aa_rw_col_byte", "aa_rw_mark", "aa_rw_tally_len", "aa_rw_tally_byte", "aa_rw_stat_len", "aa_rw_stat_byte", "aa_rw_steps", "aa_rw_flawed_proxy", "aa_rw_flawed_real", "aa_rw_flawed_holds", "aa_rw_real_proxy", "aa_rw_real_score", "aa_rw_real_holds", "aa_rw_flawed_end_len", "aa_rw_flawed_end_byte", "aa_rw_real_end_len", "aa_rw_real_end_byte", "aa_hn_run", "aa_hn_harnesses", "aa_hn_tasks", "aa_hn_cols", "aa_hn_cell_len", "aa_hn_cell_byte", "aa_hn_task_len", "aa_hn_task_byte", "aa_hn_select", "aa_hn_logs", "aa_hn_log_len", "aa_hn_log_byte", "aa_hn_solved", "aa_hn_result_len", "aa_hn_result_byte", "aa_hn_stat_len", "aa_hn_stat_byte", "aa_st_run", "aa_st_count", "aa_st_name_len", "aa_st_name_byte", "aa_st_answer_len", "aa_st_answer_byte", "aa_st_steps_len", "aa_st_steps_byte", "aa_st_select", "aa_st_which", "aa_st_rows", "aa_st_row_len", "aa_st_row_byte", "aa_st_bad", "aa_st_rule_len", "aa_st_rule_byte", "aa_st_stat_len", "aa_st_stat_byte", "aa_su_run", "aa_su_count", "aa_su_select", "aa_su_which", "aa_su_name_len", "aa_su_name_byte", "aa_su_flag_len", "aa_su_flag_byte", "aa_su_sent_count", "aa_su_sent_len", "aa_su_sent_byte", "aa_su_sent_mark", "aa_su_step_count", "aa_su_step_len", "aa_su_step_byte", "aa_su_step_mark", "aa_su_stat_len", "aa_su_stat_byte", "aa_lk_count", "aa_lk_item", "aa_lk_name_len", "aa_lk_name_byte", "aa_lk_text_len", "aa_lk_text_byte", "aa_lk_fp_len", "aa_lk_fp_byte", "aa_lk_status_len", "aa_lk_status_byte", "aa_lk_stat_len", "aa_lk_stat_byte"];
   for (let i = 0; i < need.length; i += 1) {
     if (typeof ada[need[i]] !== "function") {
       ada = null;
@@ -3262,6 +3407,10 @@ async function boot() {
   applyLrelu();
   if (box("lreluerr").hidden) {
     document.getElementById("lrelu-apply").disabled = false;
+  }
+  applyNeuron();
+  if (box("neuronerr").hidden) {
+    document.getElementById("neuron-apply").disabled = false;
   }
   bootMlp();
   ada.aa_speed_describe();

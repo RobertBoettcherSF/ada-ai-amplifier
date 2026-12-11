@@ -4,9 +4,9 @@ A walkthrough for someone new to this repository, and possibly new to
 Ada. The logic lives in Ada. JavaScript only draws. The live page is one
 HTML file with that Ada compiled to WebAssembly inside it.
 
-Visible stamp: **v0.24.0-readme**
+Visible stamp: **v0.25.0-neuron**
 
-Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.24.0-readme
+Live page: https://robertboettchersf.github.io/ada-ai-amplifier/?v=0.25.0-neuron
 
 The yellow badge, `version.txt`, and `AI_Amplifier.Version.Version_Text`
 are that same text. The query on the link is the cache bust (the stamp
@@ -109,9 +109,10 @@ mean something:
 | `alr -n toolchain --select …` | Puts GNAT 16.1.0 and gprbuild 26.0.1 on the Alire toolchain |
 | `./tools/get-toolchain.sh` | Downloads AdaWebPack 24 into `toolchain/` (gitignored). The bytes are checked against `ci/toolchain.lock`. A cached copy is used only when the checksum matches. Later runs see the compiler and return |
 | `alr -n build` | Native build. Warnings and checks are on, including `-gnata`, so `Pre` and `Post` run |
-| `./bin/hello` | Prints `ada-ai-amplifier v0.24.0-readme` |
+| `./bin/hello` | Prints `ada-ai-amplifier v0.25.0-neuron` |
 | `./tools/check-version.sh` | That line, `version.txt`, and the badge in `web/template.html` must be the same stamp |
 | `./bin/tensors_test` | Prints `tensors ok` |
+| `./bin/neuron_test` | Prints `neuron ok` |
 | `./bin/mlp_test` | Prints `mlp ok` |
 | `./bin/attention_test` | Prints `attention ok` |
 | `./bin/recurse_test` | Prints `recurse ok` |
@@ -134,7 +135,7 @@ mean something:
 | `node tools/page-smoke.mjs` | Opens that page in headless Chrome: splash, tensor demo, leaky ReLU, training, the speed panel, tokens, recorded chains, wrong turns, the benchmark audit, the reward table, the harness table, the checked-steps table, the locked statements, the second checker, the checking-status table, F9, crash report, a failed module |
 
 Then open `site/index.html` in a browser yourself. The badge reads
-`v0.24.0-readme`. Leaky ReLU shows slope `0.01` and the output
+`v0.25.0-neuron`. Leaky ReLU shows slope `0.01` and the output
 `-0.02`, `0`, `3`. Compute still shows the product `14`, `14`, `17`.
 
 The file, which CI runs as `./tools/howto-steps.sh`:
@@ -153,6 +154,7 @@ alr -n build
 ./bin/hello
 ./tools/check-version.sh
 ./bin/tensors_test
+./bin/neuron_test
 ./bin/mlp_test
 ./bin/attention_test
 ./bin/recurse_test
@@ -265,8 +267,10 @@ header comment, whether it is in SPARK.
 | `AI_Amplifier.Version` | `src/ai_amplifier-version.ads/.adb` | The stamp. Still `SPARK_Mode`. Exports `aa_version_length` and `aa_version_byte`. An index past either end returns the nearer end byte |
 | `AI_Amplifier.Splash` | `src/ai_amplifier-splash.ads/.adb` | The drawing on the black screen. Coordinates `0 .. 1000`. Not a model, and not trained |
 | `AI_Amplifier.Tensors` | `src/ai_amplifier-tensors.ads/.adb` | `Vector`, `Matrix`, and the kernels. SPARK. The level of each one is in section 8 |
+| `AI_Amplifier.Neuron` | `src/ai_amplifier-neuron.ads/.adb` | Fixed-point neuron and layer. SPARK. Values are integers scaled by 2^16. The weighted sum is the exact sum. ReLU and hard-tanh are exact. No hidden state |
 | `AI_Amplifier.Tensors.Demo` | `src/ai_amplifier-tensors-demo.ads/.adb` | The 3 by 3 panel. Calls `Mat_Vec`, then `Softmax` |
 | `AI_Amplifier.Tensors.Leaky_Demo` | `src/ai_amplifier-tensors-leaky_demo.ads/.adb` | The length-3 leaky ReLU panel |
+| `AI_Amplifier.Neuron.Demo` | `src/ai_amplifier-neuron-demo.ads/.adb` | The two-input fixed-point panel. Not in the neuron proof |
 | `AI_Amplifier.MLP` | `src/ai_amplifier-mlp.ads/.adb` | The 2–8–1 network. Seeded init, binary cross-entropy, backprop, gradient descent, the weight text, the hand-written XOR net |
 | `AI_Amplifier.MLP.Demo` | `src/ai_amplifier-mlp-demo.ads/.adb` | The page's copy: dataset, rate, at most 32 steps per call, a 48 by 48 grid, the loss curve, the weight workbench |
 | `AI_Amplifier.MLP.Speed` | `src/ai_amplifier-mlp-speed.ads/.adb` | The XOR training-speed harness. Baseline and faster variant, the step count, and the accept or reject. Plain Ada |
@@ -355,7 +359,7 @@ if a spec's fingerprint changes without `specs/LOCK`, or if
 checker, written separately, for the verdicts of items 11, 12, and
 15. CI fails if the two checkers disagree. Item 18 labels
 items 1–19 proved, tested, or unchecked, from the build logs.
-The summary is proved 12 of 19, tested 7, unchecked 0. Item 18
+The summary is proved 13 of 20, tested 7, unchecked 0. Item 18
 is proved for the label rule. Reading the logs is not proved.
 CI fails if `STATUS` is not that report, and
 it fails if a built item is missing from `STATUS`. Tested is not
@@ -426,6 +430,10 @@ The logs are `proof/item_NN.out`, one run per proved item. The same table is on 
 | Transpose | Gold |
 | ReLU | Gold |
 | Leaky ReLU | Gold |
+| Fixed-point weighted sum | Gold |
+| Fixed-point ReLU | Gold |
+| Fixed-point hard-tanh | Gold |
+| Fixed-point layer | Gold |
 | Sigmoid | Silver |
 | Tanh | Silver |
 | Softmax | Silver |
@@ -478,4 +486,4 @@ or the step checker. The flag rules are proved. The summaries
 are not.
 `AI_Amplifier.Version` is SPARK,
 with the contracts from the skeleton. The stamp there is
-`v0.24.0-readme`.
+`v0.25.0-neuron`.

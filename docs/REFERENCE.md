@@ -53,9 +53,9 @@ Other ideas, with the same limit, are credited in the docs: [weight-space progra
 | Harness | One Ada solver, four harnesses, the same eight tasks. The page shows the score table and one task under each harness |
 | Checked steps | Twelve worked solutions. Ada shows an answer-only grade and a step grade. The first bad step is marked |
 | Reasoning summary | Eight written summaries beside the steps Ada checked one at a time. A mismatch is marked |
-| Locked statements | Nineteen specs, items 1 through 19. Ada reports each fingerprint and whether that spec passed in this build |
+| Locked statements | Twenty specs: items 1 through 19, and item 29. Ada reports each fingerprint and whether that spec passed in this build |
 | Second checker | 44 of 44 wrong-turn cases, 22 of 22 audit cases, and 12 of 12 checked-step cases agree. JavaScript copies the counts |
-| Checking status | Items 1–19, each proved, tested, or unchecked. The summary is proved 12 of 19, tested 7, unchecked 0. JavaScript copies the lines |
+| Checking status | Items 1–19 and item 29, each proved, tested, or unchecked. The summary is proved 13 of 20, tested 7, unchecked 0. JavaScript copies the lines |
 | Feedback, or F9 | Asks for a short note, then writes `feedback-*.json` (version, browser, screen, the recent UI events, and the note). On a phone that can share files, it offers the share sheet |
 | Crash report | If the previous visit did not end cleanly, or the module traps, a panel offers `crash-report-*.json` |
 | Yellow badge | The stamp, on every screen, including when JavaScript is off |
@@ -112,7 +112,7 @@ omitted when printing.
 | `src/ai_amplifier-steps-demo.ads/.adb` | The page's table and the steps of the selected solution |
 | `src/ai_amplifier-steps-manifest.ads` | Planted flaws and the first bad step. The checker does not read it |
 | `docs/CHECKED_STEPS.md` | What those grades show, and what they do not claim |
-| `specs/item_01.adb` … `item_19.adb` | One locked statement for items 1–19. Plain Ada assertions |
+| `specs/item_01.adb` … `item_19.adb`, `item_29.adb` | One locked statement for items 1–19 and item 29. Plain Ada assertions |
 | `src/ai_amplifier-summary_rules.ads/.adb` | The flag rules. SPARK. `proof/item_19.out` is summary 22, 15 checks on that unit, unproved 0 |
 | `src/ai_amplifier-summary.ads/.adb` | Eight written summaries and the step-by-step check. Plain Ada |
 | `src/ai_amplifier-summary-demo.ads/.adb` | The page's summary and the checked steps beside it |
@@ -178,7 +178,7 @@ alr -n build
 on). Expected line:
 
 ```text
-ada-ai-amplifier v0.24.0-readme
+ada-ai-amplifier v0.25.0-neuron
 ```
 
 Then:
@@ -855,7 +855,7 @@ fail exits 1. The page does not run this program.
 ## Locked statements
 
 `specs/` holds one small Ada program for each finished item,
-`item_01.adb` through `item_19.adb`. Each one calls the library
+`item_01.adb` through `item_19.adb`, and `item_29.adb`. Each one calls the library
 and asserts numbers that item's test already checks: the 3 by 3
 product `14`, `14`, `17`, the XOR bar at step 95, the corpus
 length 563, the four recorded chains, the audit lines `14 of 20`

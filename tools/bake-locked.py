@@ -36,6 +36,7 @@ TITLES = {
     "item_17.adb": "Second checker",
     "item_18.adb": "Checking status",
     "item_19.adb": "Reasoning summary",
+    "item_29.adb": "Fixed-point neuron",
 }
 
 
@@ -63,7 +64,7 @@ def spans(lengths: list[int]) -> str:
 
 
 def main() -> int:
-    numbers = list(range(1, 20))
+    numbers = list(range(1, 20)) + [29]
     files = [SPEC_DIR / f"item_{n:02d}.adb" for n in numbers]
     missing = [path.name for path in files if not path.is_file()]
     if missing:
